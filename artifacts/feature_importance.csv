@@ -1,0 +1,13 @@
+Feature,Importance
+RecencyDays,15.024354655016372
+MeanProductCancellationFraction,12.380240130446825
+Spend,12.224928897418984
+MeanBasketValue,10.925736470873888
+MeanPrice,10.468453007155192
+TotalUnits,9.219608467655405
+PurchaseLines,6.59852496878682
+UniqueProducts,6.488170472014189
+PastCancellationFraction,4.768137234276024
+PurchaseInvoices,4.470018024615112
+PastNegativeLines,3.893926934621875
+PastCancellationInvoices,3.537900737119316

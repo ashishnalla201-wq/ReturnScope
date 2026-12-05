@@ -1,0 +1,3 @@
+Cluster,PurchaseInvoices,TotalUnits,Spend,UniqueProducts,RecencyDays,PastCancellationInvoices,PastCancellationFraction,Customers
+0,1.0,190.0,324.14,19.0,33.330555555555556,0.0,0.0,1673
+1,3.0,677.0,1180.085,51.0,14.464236111111111,1.0,0.2,788
