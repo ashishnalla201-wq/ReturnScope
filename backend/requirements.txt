@@ -1,10 +1,10 @@
 fastapi
 uvicorn
-pandas
-numpy
-scikit-learn
-joblib
-catboost
+scikit-learn==1.7.2
+catboost==1.2.10
+numpy==2.3.5
+pandas==2.3.3
+joblib==1.5.2
 pydantic
 mysql-connector-python
 python-dotenv
