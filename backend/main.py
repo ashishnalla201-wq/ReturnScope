@@ -8,7 +8,7 @@ from database import (
     get_prediction_history,
     test_connection
 )
-
+from database import check_ssl
 import pandas as pd
 import numpy as np
 import joblib
@@ -19,6 +19,12 @@ app = FastAPI(
     version="1.0.0",
     description="Product Return and Cancellation Pattern Analysis"
 )
+@app.on_event("startup")
+def verify_database_ssl():
+    try:
+        check_ssl()
+    except Exception as e:
+        print("SSL check failed:", str(e))
 
 app.add_middleware(
     CORSMiddleware,

@@ -14,7 +14,8 @@ def get_connection():
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
-        connection_timeout=5
+        connection_timeout=5,
+        ssl_disabled=False
     )
 
 
@@ -121,3 +122,11 @@ def get_prediction_history():
 if __name__ == "__main__":
     if test_connection():
         print("MySQL Connected Successfully!")
+def check_ssl():
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("SHOW SESSION STATUS LIKE 'Ssl_cipher'")
+    result = cursor.fetchone()
+    print("SSL Status:", result)
+    cursor.close()
+    conn.close()
