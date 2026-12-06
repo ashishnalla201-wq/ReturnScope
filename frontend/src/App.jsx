@@ -17,7 +17,7 @@ import {
 
 import './App.css';
 
-const API = 'http://127.0.0.1:8000/api';
+const API = 'https://returnscope-backend.onrender.com/api';
 
 const COLORS = ['#2563eb', '#14b8a6', '#f59e0b', '#8b5cf6'];
 
