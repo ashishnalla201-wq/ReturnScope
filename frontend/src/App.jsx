@@ -229,8 +229,9 @@ function App() {
 } finally {
   setPredicting(false);
 }
+};
 
-  const overview = data.overview || {};
+const overview = data.overview || {};
   const monthly = data.monthly || [];
   const products = data.products || [];
   const countries = data.countries || [];
