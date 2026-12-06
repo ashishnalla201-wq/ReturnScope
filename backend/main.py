@@ -194,7 +194,7 @@ def predict(customer: CustomerInput):
             "Continue regular transaction monitoring."
         )
 
-        result = {
+    result = {
         "model": bundle["model_name"],
         "prediction": prediction,
         "risk_level": risk,
