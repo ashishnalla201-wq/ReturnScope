@@ -205,19 +205,30 @@ function App() {
     });
 }
     } catch (error) {
-      const detail = error.response?.data?.detail;
+  console.error("Prediction error:", error);
 
-      setPredictionError(
-        typeof detail === 'string'
-          ? detail
-          : Array.isArray(detail)
-            ? detail.map(item => item.msg).join(', ')
-            : 'Prediction failed. Check the backend server and input values.'
-      );
-    } finally {
-      setPredicting(false);
-    }
-  };
+  const detail = error.response?.data?.detail;
+
+  if (Array.isArray(detail)) {
+    setPredictionError(
+      detail.map(item =>
+        `${item.loc?.slice(1).join('.') || 'Input'}: ${item.msg}`
+      ).join(', ')
+    );
+  } else if (error.response?.status === 422) {
+    setPredictionError("Invalid input values. Please check all fields.");
+  } else if (error.response?.status === 500) {
+    setPredictionError("Backend server error. Please try again.");
+  } else if (typeof detail === 'string') {
+    setPredictionError(detail);
+  } else if (!error.response) {
+    setPredictionError("Unable to connect to the server. Please try again.");
+  } else {
+    setPredictionError("Prediction failed. Please check your inputs.");
+  }
+} finally {
+  setPredicting(false);
+}
 
   const overview = data.overview || {};
   const monthly = data.monthly || [];
